@@ -81,8 +81,8 @@ const techCategories = [
     ]
   },
   {
-    "title": "Web & Mobile",
-    "description": "Interfaces for browsers, phones, and desktop workflows.",
+    "title": "Frontend & App Development",
+    "description": "Interfaces for web, mobile, and desktop apps.",
     "technologies": [
       {
         "name": "React",
@@ -123,12 +123,17 @@ const techCategories = [
         "name": "JavaFX",
         "svg": "/icons/javafx.png",
         "monochrome": false
+      },
+      {
+        "name": "React Flow",
+        "svg": "/icons/reactflow.svg",
+        "monochrome": true
       }
     ]
   },
   {
-    "title": "Backend & Data",
-    "description": "Persistence, APIs, and analysis from my projects and internships.",
+    "title": "Backend & Databases",
+    "description": "Tools for APIs, data storage, and real-time updates.",
     "technologies": [
       {
         "name": "Flask",
@@ -149,22 +154,12 @@ const techCategories = [
         "name": "Redis",
         "svg": "/icons/redis.svg",
         "monochrome": false
-      },
-      {
-        "name": "Power BI",
-        "svg": "/icons/powerbi.svg",
-        "monochrome": false
-      },
-      {
-        "name": "OpenAI API",
-        "svg": "/icons/openai.svg",
-        "monochrome": true
       }
     ]
   },
   {
-    "title": "Research & Development",
-    "description": "Tools and methods for simulation, learning, and reliable delivery.",
+    "title": "AI & Data",
+    "description": "Tools for machine learning, AI features, and data analysis.",
     "technologies": [
       {
         "name": "Gymnasium",
@@ -172,10 +167,21 @@ const techCategories = [
         "monochrome": true
       },
       {
-        "name": "React Flow",
-        "svg": "/icons/reactflow.svg",
+        "name": "OpenAI API",
+        "svg": "/icons/openai.svg",
         "monochrome": true
       },
+      {
+        "name": "Power BI",
+        "svg": "/icons/powerbi.svg",
+        "monochrome": false
+      }
+    ]
+  },
+  {
+    "title": "Developer Tools & Testing",
+    "description": "Tools for version control, collaboration, and testing.",
+    "technologies": [
       {
         "name": "Git",
         "svg": "/icons/git.svg",
