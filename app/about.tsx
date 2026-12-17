@@ -24,10 +24,10 @@ export default function About() {
               <Fade>
                 <div className="relative z-10 p-2 bg-background border border-text-secondary/10 rounded-3xl shadow-2xl overflow-hidden aspect-[4/5] w-full group transition-all duration-500 hover:shadow-[0_20px_40px_-5px_rgb(0,0,0,0.15)] dark:hover:shadow-[0_20px_40px_-5px_rgba(255,255,255,0.05)] hover:-translate-y-1">
                   <Image 
-                    src="/images/hero.jpg" 
-                    alt="Ahmad Rizki Hartawan" 
+                    src="/images/gerald-profile.png" 
+                    alt="Gerald Fong Shao En" 
                     fill 
-                    className="object-cover transition-all duration-700 scale-100 group-hover:scale-105 grayscale group-hover:grayscale-0 hover:grayscale-0" 
+                    className="object-contain p-3 transition-all duration-700 scale-100 group-hover:scale-105" 
                     sizes="(max-width: 1024px) 100vw, 500px"
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-background/80 to-transparent opacity-60 group-hover:opacity-20 transition-opacity duration-500 rounded-3xl"></div>
@@ -42,14 +42,14 @@ export default function About() {
               <div className="flex flex-col">
                 <Fade>
                   <h4 className="text-lg md:text-xl font-bold text-text-primary mb-4 flex items-center border-b border-text-secondary/20 pb-4">Who Am I</h4>
-                  <p className="text-base text-text-secondary leading-relaxed font-medium">Saya Full Stack Developer yang berpengalaman dalam merancang dan mengembangkan aplikasi web menggunakan Node.js, Express.js, Laravel, React, Next.js, TypeScript, Prisma, dan MySQL. Saya terampil dalam membangun REST APIs, mengintegrasikan layanan pihak ketiga, dan sistem otomatisasi.</p>
+                  <p className="text-base text-text-secondary leading-relaxed font-medium">I’m Gerald, and I learn best by building. So far, that’s meant creating apps, exploring machine learning, and joining hackathons. I’m still discovering where I want to specialise, and I enjoy getting to try different sides of computer science.</p>
                 </Fade>
               </div>
               
               <div className="flex flex-col">
                 <Fade>
                   <h4 className="text-lg md:text-xl font-bold text-text-primary mb-4 flex items-center border-b border-text-secondary/20 pb-4">My Approach</h4>
-                  <p className="text-base text-text-secondary leading-relaxed font-medium">Saya berkomitmen untuk memberikan solusi yang efisien, mudah dikelola, dan skalabel melalui praktik terbaik pengembangan perangkat lunak (best software development practices).</p>
+                  <p className="text-base text-text-secondary leading-relaxed font-medium">I build with users in mind, test carefully, and improve through feedback. I enjoy collaborating and learning from different perspectives.</p>
                 </Fade>
               </div>
             </div>
@@ -63,36 +63,36 @@ export default function About() {
                 <FadeLeft delay={0.1}>
                   <div className="flex flex-col p-2 -m-2 rounded-xl transition-colors duration-300 hover:bg-thirdary/40">
                     <span className="text-xs uppercase tracking-widest font-bold text-text-secondary mb-1">Name</span>
-                    <span className="text-base font-semibold text-text-primary">Ahmad Rizki Hartawan</span>
+                    <span className="text-base font-semibold text-text-primary">Gerald Fong Shao En</span>
                   </div>
                 </FadeLeft>
 
                 <FadeLeft delay={0.2}>
                   <div className="flex flex-col p-2 -m-2 rounded-xl transition-colors duration-300 hover:bg-thirdary/40">
-                    <span className="text-xs uppercase tracking-widest font-bold text-text-secondary mb-1">Place of Birth</span>
-                    <span className="text-base font-semibold text-text-primary">Palembang, Indonesia</span>
+                    <span className="text-xs uppercase tracking-widest font-bold text-text-secondary mb-1">Based in</span>
+                    <span className="text-base font-semibold text-text-primary">Singapore</span>
                   </div>
                 </FadeLeft>
 
                 <FadeLeft delay={0.3}>
                   <div className="flex flex-col p-2 -m-2 rounded-xl transition-colors duration-300 hover:bg-thirdary/40">
-                    <span className="text-xs uppercase tracking-widest font-bold text-text-secondary mb-1">Phone</span>
-                    <span className="text-base font-semibold text-text-primary">+62 895-0818-8642</span>
+                    <span className="text-xs uppercase tracking-widest font-bold text-text-secondary mb-1">Graduation</span>
+                    <span className="text-base font-semibold text-text-primary">Expected 2029</span>
                   </div>
                 </FadeLeft>
 
                 <FadeLeft delay={0.4}>
                   <div className="flex flex-col p-2 -m-2 rounded-xl transition-colors duration-300 hover:bg-thirdary/40">
                     <span className="text-xs uppercase tracking-widest font-bold text-text-secondary mb-1">GPA</span>
-                    <span className="text-base font-semibold text-text-primary">3.67</span>
+                    <span className="text-base font-semibold text-text-primary">4.75</span>
                   </div>
                 </FadeLeft>
 
                 <FadeLeft delay={0.5}>
                   <div className="flex flex-col p-2 -m-2 rounded-xl transition-colors duration-300 hover:bg-thirdary/40">
                     <span className="text-xs uppercase tracking-widest font-bold text-text-secondary mb-1">Email</span>
-                    <a href="mailto:a.rizkihartawan04@gmail.com" className="text-base font-semibold text-text-primary hover:text-text-secondary transition-colors underline decoration-text-secondary/30 underline-offset-4">
-                      a.rizkihartawan04@gmail.com
+                    <a href="mailto:fonggerald2004@gmail.com" className="text-base font-semibold text-text-primary break-all hover:text-text-secondary transition-colors underline decoration-text-secondary/30 underline-offset-4">
+                      fonggerald2004@gmail.com
                     </a>
                   </div>
                 </FadeLeft>
@@ -100,7 +100,7 @@ export default function About() {
                 <FadeLeft delay={0.6}>
                   <div className="flex flex-col p-2 -m-2 rounded-xl transition-colors duration-300 hover:bg-thirdary/40">
                     <span className="text-xs uppercase tracking-widest font-bold text-text-secondary mb-1">Education</span>
-                    <span className="text-base font-semibold text-text-primary">Universitas Multi Data Palembang</span>
+                    <span className="text-base font-semibold text-text-primary">National University of Singapore</span>
                   </div>
                 </FadeLeft>
               </div>
@@ -110,7 +110,7 @@ export default function About() {
 
         <Fade>
           <div className="mt-24 md:mt-32 pb-6 border-text-secondary/10">
-            <ScrollVelocity texts={["Hello I'm RyHar", "Fullstack Web Developer"]} velocity={velocity} className="font-black tracking-tighter text-thirdary dark:text-button-hover opacity-50" />
+            <ScrollVelocity texts={["Hello I'm Gerald", "Computer Science @ NUS"]} velocity={velocity} className="font-black tracking-tighter text-thirdary dark:text-button-hover opacity-50" />
           </div>
         </Fade>
       </section>
