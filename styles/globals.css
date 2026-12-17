@@ -151,9 +151,13 @@ html {
   background: #52525b;
 }
 
-/* Tech stack SVG icon filter: always original color */
+/* Keep coloured logos unchanged; invert monochrome logos with the site theme. */
 .tech-icon-img {
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.dark .tech-icon-monochrome {
+  filter: invert(1);
 }
 
 /* 🔄 Animasi Infinite Scroll */

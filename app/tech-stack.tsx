@@ -34,7 +34,7 @@ export default function TechStack() {
                         width={48}
                         height={48}
                         loading="lazy"
-                        className={`w-full h-full object-contain tech-icon-img ${tech.monochrome ? "dark:invert" : ""}`}
+                        className={`w-full h-full object-contain tech-icon-img ${tech.monochrome ? "tech-icon-monochrome" : ""}`}
                       />
                     </div>
                     <span className="text-sm font-bold text-text-primary text-center">{tech.name}</span>
@@ -128,7 +128,7 @@ const techCategories = [
       {
         "name": "React Flow",
         "svg": "/icons/reactflow.svg",
-        "monochrome": true
+        "monochrome": false
       }
     ]
   },
