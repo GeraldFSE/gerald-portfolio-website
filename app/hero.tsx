@@ -104,7 +104,7 @@ export default function Hero() {
             </div>
 
             {/* Quick Stats redesigned as floating minimal badges */}
-            <div className="absolute -bottom-10 md:-bottom-12 -left-4 md:-left-12 z-20 flex flex-col gap-3">
+            <div className="relative -translate-y-[20%] self-start -ml-4 md:-ml-12 z-20 flex flex-col gap-3">
               {quickStatsList.map((stat, index) => (
                 <div className={`floating flex items-center gap-3 bg-background/90 backdrop-blur-md border border-text-secondary/10 p-3 pr-5 rounded-2xl shadow-xl hover:-translate-y-1 transition-transform duration-300 animate-in fade-in slide-in-from-bottom-5`} style={{ animationDelay: `${index * 150}ms` }} key={index}>
                   <div className="bg-text-primary text-background p-2 rounded-xl">{stat.icon}</div>
