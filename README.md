@@ -33,9 +33,38 @@ The hero portrait uses Gerald’s supplied circular crop, unchanged.
 
 ## Deployment
 
-Set `NEXT_PUBLIC_BASE_URL` to the final deployment URL for robots and sitemap output.
-Contact links open the visitor's email client; no email or chatbot service is configured.
-The inherited chatbot endpoints are disabled.
+The site exports static files to `out/` using `npm run build`. There is no runtime server or API; contact links open the visitor's email client.
+
+### GitHub Pages
+
+1. Make this repository public if using GitHub Free.
+2. In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
+3. Push the configuration to `main`, or run **Deploy portfolio to GitHub Pages** from the Actions tab if it is already pushed.
+
+The workflow installs dependencies, runs lint, builds the static export, and deploys `out/`. Later pushes to `main` deploy automatically.
+
+Expected address: https://geraldfse.github.io/gerald-portfolio-website/
+
+The workflow reads `base_path` and `base_url` from GitHub Pages, so repository subpaths and custom domains use the correct asset, certificate, canonical, robots, and sitemap URLs. Local development keeps the root path.
+
+### Preview a static export locally
+
+```sh
+npm run build
+npm start
+```
+
+Open http://localhost:3000. Static previews reflect the last build; use `npm run dev` for live updates.
+
+For a manual build targeting the current project-site URL:
+
+```sh
+NEXT_PUBLIC_BASE_PATH=/gerald-portfolio-website \
+NEXT_PUBLIC_BASE_URL=https://geraldfse.github.io/gerald-portfolio-website \
+npm run build
+```
+
+A build with a base path must be served under that same path. For a root-domain deployment, leave `NEXT_PUBLIC_BASE_PATH` empty and set `NEXT_PUBLIC_BASE_URL` to the full site URL.
 
 ## Checks
 
