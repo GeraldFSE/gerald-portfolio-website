@@ -5,6 +5,7 @@ import About from "./about"
 import Experience from "./experience"
 import TechStack from "./tech-stack"
 import Project from "./project"
+import Achievements from "./achievements"
 import Education from "./education"
 import Contact from "./contact"
 
@@ -19,6 +20,7 @@ export default function Home() {
       <Experience />
       <Education />
       <Project />
+      <Achievements />
       <TechStack />
       <Contact />
       <Footer />
