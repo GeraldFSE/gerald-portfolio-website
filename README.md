@@ -17,18 +17,18 @@ Open http://localhost:3000. Saved edits update the preview automatically.
 - `app/experience.tsx`: DSO and Zig by ComfortDelGro internships
 - `app/education.tsx`: NUS and Nanyang Junior College
 - `app/project.tsx`: selected projects and detail cards
+- `app/achievements.tsx`: hackathons, certifications, and certificate links
+- `public/certificates/`: original PDFs, previews, and the Tinyfish illustration
 - `app/tech-stack.tsx`: technologies evidenced by the resume and projects
 - `app/contact.tsx`: email and social links
 - `public/Gerald_Resume.pdf`: downloadable resume
 
-Project descriptions use Gerald's supplied resume and the public READMEs for
+Project descriptions are based on the source code in
 [Kelger](https://github.com/GeraldFSE/Kelger),
-[SpendSnap](https://github.com/GeraldFSE/SpendSnap),
-[TutorTrack](https://github.com/GeraldFSE/tp), and
+[SpendSnap](https://github.com/GeraldFSE/SpendSnap), and
 [Budget Tracker](https://github.com/GeraldFSE/CS50x-Final-Project).
-Kelger evaluation numbers come from the supplied resume; its current README describes a newer pilot study.
-TutorTrack is a team project based on SE-EDU AddressBook-Level3; the page does not claim sole authorship.
-Project screenshots are from the corresponding public repositories. Budget Tracker uses an illustrative cover, not a product screenshot.
+Project images show the corresponding apps. Budget Tracker was captured from the locally running app with fictional sample expenses.
+Certificate titles and dates use the supplied PDFs, supplemented by the publicly indexed [LinkedIn profile](https://www.linkedin.com/in/gerald-fong-shao-en/) for the CS50x issue month and education highlights.
 The hero portrait uses Gerald’s supplied circular crop, unchanged.
 
 ## Deployment
