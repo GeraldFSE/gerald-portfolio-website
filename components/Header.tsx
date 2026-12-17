@@ -75,7 +75,7 @@ export default function Header() {
               <span className="text-xl md:text-2xl font-black text-text-primary tracking-tighter">PORTFOLIO.</span>
             </div>
 
-            <nav className="flex-row md:gap-5 lg:gap-6 hidden lg:flex items-center">
+            <nav className="flex-row md:gap-8 lg:gap-10 hidden lg:flex items-center">
               {shortCut.map((item, index) => (
                 <button 
                   onClick={() => handleScroll(item.link)} 
@@ -109,16 +109,16 @@ export default function Header() {
                 )}
               </button>
 
-              <button className="lg:hidden text-text-secondary" onClick={() => setIsOpen(!isOpen)}>
+              <button aria-label="Toggle navigation menu" aria-expanded={isOpen} aria-controls="mobile-navigation" className="lg:hidden text-text-secondary" onClick={() => setIsOpen(!isOpen)}>
                 <svg className="w-6 md:w-7" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                    <path stroke="currentColor" strokeLinecap="round" strokeWidth="2" d="M5 7h14M5 12h14M5 17h14" />
                 </svg>
               </button>
             </div>
 
-            <div className={`${isOpen ? "scale-100 opacity-100" : "scale-0 opacity-0"} md:hidden transform absolute top-16 right-4 z-50 origin-top-right transition-all duration-300 ease-in-out`}>
+            <div className={`${isOpen ? "scale-100 opacity-100" : "scale-0 opacity-0"} lg:hidden transform absolute top-16 right-4 z-50 origin-top-right transition-all duration-300 ease-in-out`}>
               {/* Mobile Menu Placeholder */}
-              <div className="flex flex-col gap-6 bg-background/95 backdrop-blur-md border border-text-secondary/10 p-6 rounded-2xl shadow-xl w-48">
+              <div id="mobile-navigation" inert={!isOpen} className="flex flex-col gap-6 bg-background/95 backdrop-blur-md border border-text-secondary/10 p-6 rounded-2xl shadow-xl w-48">
                 {shortCut.map((item, index) => (
                   <button 
                     onClick={() => { handleScroll(item.link); setIsOpen(false); }} 
@@ -141,32 +141,8 @@ export default function Header() {
 }
 
 const shortCut = [
-  {
-    "name": "Home",
-    "link": "home"
-  },
-  {
-    "name": "About",
-    "link": "about"
-  },
-  {
-    "name": "Experience",
-    "link": "experience"
-  },
-  {
-    "name": "Education",
-    "link": "education"
-  },
-  {
-    "name": "Projects",
-    "link": "projects"
-  },
-  {
-    "name": "Stack",
-    "link": "techstack"
-  },
-  {
-    "name": "Contact",
-    "link": "contacts"
-  }
+  { name: "Home", link: "home" },
+  { name: "About", link: "about" },
+  { name: "Experience", link: "experience" },
+  { name: "Projects", link: "projects" },
 ]
