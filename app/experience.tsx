@@ -1,86 +1,65 @@
 "use client"
-import { useRef } from "react"
-import { motion, useScroll, useSpring } from "framer-motion"
+import Image from "next/image"
+import { motion } from "motion/react"
 import FadeDown from "@/components/animations/FadeDown"
 
 interface ExperienceItem {
   id: number
   company: string
+  logo: string
+  logoBackground: string
   role: string
   date: string
-  description: string
+  description: string[]
   skills: string[]
 }
 
 const experiences: ExperienceItem[] = [
   {
-    id: 1,
-    company: "PT ANDRITZ Indonesia",
-    role: "IT Internship",
-    date: "Jul 2026 - present",
-    description: "Developed and implemented internal business solutions and automated digital workflows using Microsoft Power Apps and Microsoft Power Automate. Integrated SharePoint as a central data repository to streamline organizational processes and improve operational productivity.",
-    skills: ["MS Power Apps", "MS Power Automate", "SharePoint"],
+    "id": 1,
+    "company": "DSO National Laboratories",
+    logo: "/logos/dso.webp",
+    logoBackground: "bg-[#16344a]",
+    "role": "Machine Learning Research Intern",
+    "date": "May \u2013 Jul 2026",
+    "description": [
+      "Reviewed deep reinforcement learning methods for a continuous-control problem and trained PPO policies in a custom Gymnasium environment",
+      "Iterated on reward design to address reward hacking, using potential-based shaping",
+      "Built diagnostic plots for individual reward components and state variables to make training failures traceable"
+],
+    "skills": [
+      "Python",
+      "PPO",
+      "Gymnasium",
+      "Reinforcement Learning",
+      "Diagnostic Visualisation"
+    ]
   },
   {
-    id: 2,
-    company: "Freelance",
-    role: "Full Stack Web Developer",
-    date: "2025 - present",
-    description: "Engineered and deployed custom responsive web applications for multiple clients using modern full-stack frameworks. Led technical discovery sessions to translate business requirements into functional architecture, and implemented end-to-end development practices optimizing performance and scalability across Linux servers.",
-    skills: ["Next.js", "Express.js", "Laravel", "React"],
-  },
-  {
-    id: 3,
-    company: "Litbang IT (HIMSI)",
-    role: "IT & Web Developer",
-    date: "2026 - present",
-    description: "Served as an operator for the CTRL-Z event, ensuring smooth technical execution. Developed a web-based application for the organization using React.",
-    skills: ["React.js", "Technical Operations"],
-  },
-  {
-    id: 4,
-    company: "MDPTV",
-    role: "Photography, Videography & Web Developer",
-    date: "2024 - present",
-    description: "Operated professional camera equipment for campus broadcasting and media production. Developed a custom web platform for MDPTV using React.js for the frontend, alongside Bun and Prisma ORM for the backend.",
-    skills: ["React.js", "Bun", "Prisma ORM", "Broadcasting"],
-  },
-  {
-    id: 5,
-    company: "Procom (Programming Community)",
-    role: "Member",
-    date: "2024 - 2026",
-    description: "Completed Coaching program covering ReactJS and RESTful APIs, culminating in a Next.js web application as the final project.",
-    skills: ["ReactJS", "RESTful APIs", "Next.js"],
-  },
-  {
-    id: 6,
-    company: "Radio Republik Indonesia",
-    role: "Intern",
-    date: "Feb 2024 - May 2024",
-    description: "Maintained digital broadcasting infrastructure and IT operation systems to ensure uninterrupted media production. Resolved technical hardware and network troubleshooting tasks to minimize system downtime during live broadcasts.",
-    skills: ["IT Operations", "Network Troubleshooting", "Hardware Maintenance"],
-  },
+    "id": 2,
+    "company": "Zig by ComfortDelGro",
+    logo: "/logos/zig.png",
+    logoBackground: "bg-white",
+    "role": "Software Engineer Intern",
+    "date": "Feb \u2013 Jun 2025",
+    "description": [
+      "Implemented integration tests and standardised Redis key schema documentation",
+      "Conducted exploratory data analysis and built Power BI dashboards for stakeholder reporting",
+      "Established a centralised data catalogue and cleaned datasets to improve accuracy and discoverability"
+],
+    "skills": [
+      "Integration Testing",
+      "Redis",
+      "Power BI",
+      "Data Analysis",
+      "Data Quality"
+    ]
+  }
 ]
 
 export default function Experience() {
-  const containerRef = useRef<HTMLDivElement>(null)
-
-  // Track scroll position of the entire section
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start center", "end center"],
-  })
-
-  // Add a slight spring physics to the line growth for smoothness
-  const scaleY = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001,
-  })
-
   return (
-    <section id="experience" className="w-full max-w-7xl mx-auto py-24 md:py-32 cursor-default bg-background relative border-t border-text-secondary/10" ref={containerRef}>
+    <section id="experience" className="w-full max-w-7xl mx-auto py-24 md:py-32 cursor-default bg-background relative border-t border-text-secondary/10">
       <FadeDown>
         <div className="max-w-7xl mx-auto px-6 md:px-12 mb-16 md:mb-24 w-full text-left">
           <h2 className="text-sm font-bold tracking-[0.2em] text-text-secondary uppercase mb-4">Career Path</h2>
@@ -100,10 +79,21 @@ export default function Experience() {
 
               {/* Right Column: Details */}
               <div className="md:col-span-3 flex flex-col">
-                <h4 className="text-2xl font-bold text-text-primary tracking-tight mb-1 group-hover/item:text-text-primary transition-colors">{exp.role}</h4>
-                <h5 className="text-sm font-bold text-text-secondary tracking-wide uppercase mb-6">{exp.company}</h5>
+                <div className="flex items-center gap-4 mb-6">
+                  <div className={`flex h-20 w-28 shrink-0 items-center justify-center rounded-xl border border-text-secondary/10 p-3 ${exp.logoBackground}`}>
+                    <Image src={exp.logo} alt={`${exp.company} logo`} width={112} height={80} className="h-full w-full object-contain" />
+                  </div>
+                  <div className="min-w-0">
+                    <h4 className="text-xl sm:text-2xl font-bold text-text-primary tracking-tight mb-1">{exp.role}</h4>
+                    <h5 className="text-sm font-bold text-text-secondary tracking-wide uppercase">{exp.company}</h5>
+                  </div>
+                </div>
 
-                <p className="text-base text-text-secondary font-medium leading-relaxed mb-6">{exp.description}</p>
+                <ul className="list-disc pl-5 space-y-3 text-base text-text-secondary font-medium leading-relaxed mb-6 marker:text-text-primary">
+                  {exp.description.map((point) => (
+                    <li key={point} className="pl-1">{point}.</li>
+                  ))}
+                </ul>
 
                 <div className="flex flex-wrap gap-2">
                   {exp.skills.map((skill, i) => (

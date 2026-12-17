@@ -75,13 +75,13 @@ export default function Header() {
               <span className="text-xl md:text-2xl font-black text-text-primary tracking-tighter">PORTFOLIO.</span>
             </div>
 
-            <nav className="flex-row md:gap-8 lg:gap-10 hidden lg:flex items-center">
+            <nav className="flex-row md:gap-5 lg:gap-6 hidden lg:flex items-center">
               {shortCut.map((item, index) => (
                 <button 
                   onClick={() => handleScroll(item.link)} 
                   key={index} 
                   className={`
-                    ${activeSection === item.name.toLowerCase() ? "text-text-primary font-bold" : "text-text-secondary font-medium hover:text-text-primary"} 
+                    ${activeSection === item.link ? "text-text-primary font-bold" : "text-text-secondary font-medium hover:text-text-primary"} 
                     cursor-pointer text-sm md:text-base tracking-wide flex flex-row items-center transition-colors duration-200 ease-in-out
                   `}
                 >
@@ -93,6 +93,7 @@ export default function Header() {
             <div className="flex items-center gap-4">
               <button
                 className="cursor-pointer text-text-secondary hover:text-text-primary transition-colors"
+                aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
                 onClick={() => {
                   toggleTheme()
                 }}
@@ -123,7 +124,7 @@ export default function Header() {
                     onClick={() => { handleScroll(item.link); setIsOpen(false); }} 
                     key={index} 
                     className={`
-                      ${activeSection === item.name.toLowerCase() ? "text-text-primary font-bold" : "text-text-secondary font-medium"} 
+                      ${activeSection === item.link ? "text-text-primary font-bold" : "text-text-secondary font-medium"} 
                       cursor-pointer text-sm md:text-base flex flex-row items-center hover:text-text-primary transition-colors duration-200 ease-in-out
                     `}
                   >
@@ -141,23 +142,31 @@ export default function Header() {
 
 const shortCut = [
   {
-    name: "Home",
-    link: "home",
+    "name": "Home",
+    "link": "home"
   },
   {
-    name: "About",
-    link: "about",
+    "name": "About",
+    "link": "about"
   },
   {
-    name: "Experience",
-    link: "experience",
+    "name": "Experience",
+    "link": "experience"
   },
   {
-    name: "Projects",
-    link: "projects",
+    "name": "Education",
+    "link": "education"
   },
   {
-    name: "Contacts",
-    link: "contacts",
+    "name": "Projects",
+    "link": "projects"
   },
+  {
+    "name": "Stack",
+    "link": "techstack"
+  },
+  {
+    "name": "Contact",
+    "link": "contacts"
+  }
 ]
