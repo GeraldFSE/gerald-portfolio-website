@@ -1,7 +1,7 @@
 "use client"
 import Image from "next/image"
 import { useState, useEffect } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { motion, AnimatePresence } from "motion/react"
 import FadeDown from "@/components/animations/FadeDown"
 import FadeUp from "@/components/animations/FadeUp"
 import GlareHover from "@/components/GlareHover"
@@ -11,12 +11,17 @@ export default function Project() {
 
   // Prevent scrolling when modal is open
   useEffect(() => {
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(null)
+    }
     if (isOpen !== null) {
+      window.addEventListener("keydown", handleEscape)
       document.body.style.overflow = "hidden"
     } else {
       document.body.style.overflow = "unset"
     }
     return () => {
+      window.removeEventListener("keydown", handleEscape)
       document.body.style.overflow = "unset"
     }
   }, [isOpen])
@@ -29,17 +34,17 @@ export default function Project() {
         <FadeDown>
           <div className="max-w-7xl mx-auto px-6 md:px-12 mb-16 md:mb-24 w-full text-left">
             <h2 className="text-sm font-bold tracking-[0.2em] text-text-secondary uppercase mb-4">Portfolio</h2>
-            <h3 className="text-4xl md:text-5xl lg:text-6xl font-black text-text-primary tracking-tighter">Selected Works</h3>
+            <h3 className="text-4xl md:text-5xl lg:text-6xl font-black text-text-primary tracking-tighter">Selected Projects</h3>
           </div>
         </FadeDown>
 
         {/* Desktop View: Grid */}
-        <div className="hidden lg:grid max-w-7xl mx-auto grid-cols-3 gap-8 px-6 md:px-12">
+        <div className="hidden lg:grid max-w-7xl mx-auto grid-cols-2 gap-8 px-6 md:px-12">
           {projectList.map((project, index) => (
             <FadeUp key={`desktop-${index}`}>
               <GlareHover className="group flex flex-col h-full bg-background border border-text-secondary/20 hover:border-text-primary/50 rounded-xl overflow-hidden transition-all duration-500 shadow-sm hover:shadow-2xl">
                 <div className="relative overflow-hidden aspect-[16/10] bg-text-secondary/5 border-b border-text-secondary/10">
-                  <Image src={project.imagePath} alt={project.title} fill className="object-cover transition-all duration-700 group-hover:scale-105" />
+                  <Image src={project.imagePath} alt={project.title} fill className="object-contain p-3 transition-all duration-700 group-hover:scale-105" sizes="(max-width: 1024px) 85vw, 600px" />
 
                   {/* Tech Stack Overlay */}
                   <div className="absolute top-4 right-4 flex flex-wrap gap-2 justify-end z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 translate-y-[-10px] group-hover:translate-y-0">
@@ -68,7 +73,7 @@ export default function Project() {
                       <span className="w-8 h-[2px] bg-text-primary group-hover/btn:w-12 transition-all duration-300"></span>
                     </button>
 
-                    <a href={project.liveDemoUrl} target="_blank" rel="noopener noreferrer" className="p-2 border border-text-secondary/20 rounded-full text-text-secondary hover:text-background hover:bg-text-primary hover:border-text-primary transition-all duration-300">
+                    <a aria-label={`View ${project.title} on GitHub`} href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="p-2 border border-text-secondary/20 rounded-full text-text-secondary hover:text-background hover:bg-text-primary hover:border-text-primary transition-all duration-300">
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                       </svg>
@@ -88,7 +93,7 @@ export default function Project() {
                 <div key={`mobile1-${index}`} className="w-[85vw] sm:w-[400px] flex-shrink-0">
                   <GlareHover className="group flex flex-col h-full bg-background border border-text-secondary/20 hover:border-text-primary/50 rounded-xl overflow-hidden transition-all duration-500 shadow-sm hover:shadow-2xl">
                     <div className="relative overflow-hidden aspect-[16/10] bg-text-secondary/5 border-b border-text-secondary/10">
-                      <Image src={project.imagePath} alt={project.title} fill className="object-cover transition-all duration-700 group-hover:scale-105" />
+                      <Image src={project.imagePath} alt={project.title} fill className="object-contain p-3 transition-all duration-700 group-hover:scale-105" sizes="(max-width: 1024px) 85vw, 600px" />
 
                       {/* Tech Stack Overlay */}
                       <div className="absolute top-4 right-4 flex flex-wrap gap-2 justify-end z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 translate-y-[-10px] group-hover:translate-y-0">
@@ -117,7 +122,7 @@ export default function Project() {
                           <span className="w-8 h-[2px] bg-text-primary group-hover/btn:w-12 transition-all duration-300"></span>
                         </button>
 
-                        <a href={project.liveDemoUrl} target="_blank" rel="noopener noreferrer" className="p-2 border border-text-secondary/20 rounded-full text-text-secondary hover:text-background hover:bg-text-primary hover:border-text-primary transition-all duration-300">
+                        <a aria-label={`View ${project.title} on GitHub`} href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="p-2 border border-text-secondary/20 rounded-full text-text-secondary hover:text-background hover:bg-text-primary hover:border-text-primary transition-all duration-300">
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                           </svg>
@@ -134,7 +139,7 @@ export default function Project() {
                 <div key={`mobile2-${index}`} className="w-[85vw] sm:w-[400px] flex-shrink-0">
                   <GlareHover className="group flex flex-col h-full bg-background border border-text-secondary/20 hover:border-text-primary/50 rounded-xl overflow-hidden transition-all duration-500 shadow-sm hover:shadow-2xl">
                     <div className="relative overflow-hidden aspect-[16/10] bg-text-secondary/5 border-b border-text-secondary/10">
-                      <Image src={project.imagePath} alt={project.title} fill className="object-cover transition-all duration-700 group-hover:scale-105" />
+                      <Image src={project.imagePath} alt={project.title} fill className="object-contain p-3 transition-all duration-700 group-hover:scale-105" sizes="(max-width: 1024px) 85vw, 600px" />
 
                       {/* Tech Stack Overlay */}
                       <div className="absolute top-4 right-4 flex flex-wrap gap-2 justify-end z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 translate-y-[-10px] group-hover:translate-y-0">
@@ -163,7 +168,7 @@ export default function Project() {
                           <span className="w-8 h-[2px] bg-text-primary group-hover/btn:w-12 transition-all duration-300"></span>
                         </button>
 
-                        <a href={project.liveDemoUrl} target="_blank" rel="noopener noreferrer" className="p-2 border border-text-secondary/20 rounded-full text-text-secondary hover:text-background hover:bg-text-primary hover:border-text-primary transition-all duration-300">
+                        <a aria-label={`View ${project.title} on GitHub`} href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="p-2 border border-text-secondary/20 rounded-full text-text-secondary hover:text-background hover:bg-text-primary hover:border-text-primary transition-all duration-300">
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                           </svg>
@@ -179,8 +184,8 @@ export default function Project() {
 
         <FadeUp>
           <div className="mt-16 flex justify-center w-full px-6">
-            <a href="https://github.com/RyHarJr" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 px-8 py-4 bg-background border border-text-secondary/20 text-text-primary hover:border-text-primary hover:bg-text-primary hover:text-background rounded-xl font-bold tracking-widest text-sm uppercase transition-all duration-300 ease-out group hover:-translate-y-1.5 hover:scale-[1.02] shadow-sm hover:shadow-xl">
-              <span>View More Project</span>
+            <a href="https://github.com/GeraldFSE" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 px-8 py-4 bg-background border border-text-secondary/20 text-text-primary hover:border-text-primary hover:bg-text-primary hover:text-background rounded-xl font-bold tracking-widest text-sm uppercase transition-all duration-300 ease-out group hover:-translate-y-1.5 hover:scale-[1.02] shadow-sm hover:shadow-xl">
+              <span>More on GitHub</span>
               <svg className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
               </svg>
@@ -199,7 +204,7 @@ export default function Project() {
                 {/* Modal Header */}
                 <div className="flex justify-between items-center p-6 border-b border-text-secondary/10">
                   <h4 className="text-2xl font-black text-text-primary tracking-tight">{activeProject.title}</h4>
-                  <button className="text-text-secondary hover:text-text-primary transition-colors p-2 bg-text-secondary/5 rounded-full" onClick={() => setIsOpen(null)}>
+                  <button aria-label="Close project details" className="text-text-secondary hover:text-text-primary transition-colors p-2 bg-text-secondary/5 rounded-full" onClick={() => setIsOpen(null)}>
                     <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
@@ -210,7 +215,7 @@ export default function Project() {
                 <div className="p-6 md:p-8 overflow-y-auto flex-grow custom-scrollbar">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-10 pb-8 border-b border-text-secondary/10">
                     <div>
-                      <span className="text-xs font-bold tracking-widest text-text-secondary uppercase block mb-3">Created</span>
+                      <span className="text-xs font-bold tracking-widest text-text-secondary uppercase block mb-3">Project</span>
                       <span className="text-sm font-bold bg-thirdary text-text-primary px-3 py-1.5 rounded-lg border border-text-secondary/10">{activeProject.createdAt}</span>
                     </div>
                     <div>
@@ -231,7 +236,7 @@ export default function Project() {
                       {activeProject.features.map((feature, i) => (
                         <li key={i} className="flex items-center bg-thirdary/50 p-4 rounded-xl border border-text-secondary/5">
                           <span className="text-text-primary mr-3 font-black">&rarr;</span>
-                          <span className="text-sm font-bold text-text-primary uppercase tracking-wide">{feature}</span>
+                          <span className="text-sm font-medium text-text-primary leading-relaxed">{feature}</span>
                         </li>
                       ))}
                     </ul>
@@ -240,9 +245,9 @@ export default function Project() {
 
                 {/* Modal Footer */}
                 <div className="p-6 border-t border-text-secondary/10 flex flex-col sm:flex-row gap-4 bg-background">
-                  <a href={activeProject.liveDemoUrl} target="_blank" rel="noopener noreferrer" className="flex-1 text-center font-bold text-sm tracking-widest uppercase bg-text-primary text-background py-4 rounded-xl hover:-translate-y-1 transition-transform duration-300">
-                    Live Demo
-                  </a>
+                  {activeProject.liveDemoUrl && <a href={activeProject.liveDemoUrl} target="_blank" rel="noopener noreferrer" className="flex-1 text-center font-bold text-sm tracking-widest uppercase bg-text-primary text-background py-4 rounded-xl hover:-translate-y-1 transition-transform duration-300">
+                    {activeProject.demoLabel}
+                  </a>}
                   {activeProject.isPrivateRepo ? (
                     <button disabled className="flex-1 flex justify-center items-center gap-2 text-center font-bold text-sm tracking-widest uppercase border-2 border-text-secondary/20 text-text-secondary opacity-50 cursor-not-allowed py-4 rounded-xl">
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -267,51 +272,96 @@ export default function Project() {
 
 const projectList = [
   {
-    index: 0,
-    imagePath: "/images/jadibotwa.jpeg",
-    title: "JadibotWA",
-    shortDescription: "Architected a code-free WhatsApp automation platform featuring live bot logs via WebSockets for real-time data, status monitoring, and scalable REST APIs.",
-    createdAt: "2025-05-10",
-    features: ["Live Bot Logs via WebSockets", "High-performance Microservices", "Multi-device Session Management", "AI-powered Chat Workflows"],
-    tech: ["Go (Fiber)", "PostgreSQL", "WhatsMeow", "Next.js", "TypeScript", "Tailwind CSS"],
-    githubUrl: "https://github.com/RyHarJr",
-    liveDemoUrl: "https://jadibotwa.xyz",
-    isPrivateRepo: true,
+    "index": 0,
+    "title": "Kelger",
+    "imagePath": "/projects/kelger.png",
+    "shortDescription": "A collaborative system dynamics tool built with two teammates. I led the simulation engine, model validation, sensitivity analysis, and parameter estimation.",
+    "createdAt": "Simulation & modelling \u00b7 Team project",
+    "features": [
+      "Build and simulate stock-and-flow models together in real time",
+      "Simulation results matched against Vensim; unit and equation checks",
+      "Sensitivity analysis and parameter estimation",
+      "Evaluated with 36 students; average usability score 32 points above Vensim"
+    ],
+    "tech": [
+      "Next.js",
+      "TypeScript",
+      "React Flow",
+      "Tailwind CSS"
+    ],
+    "githubUrl": "https://github.com/GeraldFSE/Kelger",
+    "liveDemoUrl": "",
+    "demoLabel": "Live demo",
+    "isPrivateRepo": false
   },
   {
-    index: 1,
-    imagePath: "/images/ryharpanel.jpeg",
-    title: "RyHar Panel",
-    shortDescription: "Built a modern landing page and management platform for a Pterodactyl hosting service, focused on fast, responsive, and conversion-driven user experience.",
-    createdAt: "2025-08-05",
-    features: ["Pterodactyl Integration", "Automated Transaction Processing", "Payment Gateway", "SEO Optimization"],
-    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Express.js", "Prisma ORM", "MySQL"],
-    githubUrl: "https://github.com/RyHarJr",
-    liveDemoUrl: "https://ryhar-panel.my.id",
-    isPrivateRepo: true,
+    "index": 1,
+    "title": "SpendSnap",
+    "imagePath": "/projects/spendsnap.png",
+    "shortDescription": "A mobile budgeting app built with a teammate. I created AI-assisted expense entry, real-time shared budgets, and configurable alerts that avoid repeated notifications.",
+    "createdAt": "iOS & Android \u00b7 Team project",
+    "features": [
+      "AI Quick Log turns a purchase description into an editable expense",
+      "Personal spending views alongside shared household and trip budgets",
+      "Real-time updates with Firebase",
+      "Configurable monthly warning and over-limit alerts"
+    ],
+    "tech": [
+      "React Native",
+      "Expo",
+      "Firebase",
+      "OpenAI API",
+      "JavaScript"
+    ],
+    "githubUrl": "https://github.com/GeraldFSE/SpendSnap",
+    "liveDemoUrl": "",
+    "demoLabel": "Live demo",
+    "isPrivateRepo": false
   },
   {
-    index: 2,
-    imagePath: "/images/portofolio.jpeg",
-    title: "RyHar Portfolio",
-    shortDescription: "Developed a personal portfolio website with a modern, responsive design focused on user experience to showcase profile, skills, and completed projects.",
-    createdAt: "2026-07-20",
-    features: ["Interactive Animations", "Responsive Design", "Modern UI/UX"],
-    tech: ["Next.js", "Tailwind CSS", "Framer Motion"],
-    githubUrl: "https://github.com/RyHarJr/portofoliov2",
-    liveDemoUrl: "https://ryhar.my.id",
-    isPrivateRepo: false,
+    "index": 2,
+    "title": "TutorTrack",
+    "imagePath": "/projects/tutortrack.png",
+    "shortDescription": "A team-built desktop app for private tutors, combining quick commands with a visual student roster, parent contacts, and lesson follow-up notes.",
+    "createdAt": "Desktop application \u00b7 Team project",
+    "features": [
+      "CLI-first workflows paired with a JavaFX interface",
+      "Student profiles, parent contacts, and lesson context in one place",
+      "Session notes for follow-up between lessons",
+      "Built on SE-EDU AddressBook-Level3"
+    ],
+    "tech": [
+      "Java",
+      "JavaFX",
+      "JUnit"
+    ],
+    "githubUrl": "https://github.com/GeraldFSE/tp",
+    "liveDemoUrl": "https://github.com/GeraldFSE/tp/blob/master/docs/UserGuide.md",
+    "demoLabel": "User guide",
+    "isPrivateRepo": false
   },
   {
-    index: 3,
-    imagePath: "/images/restapi.jpeg",
-    title: "RyHar REST API",
-    shortDescription: "Developed a scalable REST API with Node.js and Express.js, featuring JWT authentication, database integration, and comprehensive error handling.",
-    createdAt: "2026-07-20",
-    features: ["JWT Authentication", "Database Integration", "Comprehensive Error Handling"],
-    tech: ["Node.js", "Express.js", "Prisma ORM", "PostgreSQL"],
-    githubUrl: "https://github.com/RyHarJr",
-    liveDemoUrl: "https://dash.ryhar.my.id",
-    isPrivateRepo: true,
-  },
+    "index": 3,
+    "title": "Budget Tracker",
+    "imagePath": "/projects/budget-tracker.svg",
+    "shortDescription": "My CS50x final project: a Flask web app for tracking monthly budgets, editing expenses, and understanding spending through interactive charts.",
+    "createdAt": "Web application \u00b7 CS50x final project",
+    "features": [
+      "Account registration and login with hashed passwords",
+      "Monthly budgets and editable expense records",
+      "Spending trends with bar and category pie charts",
+      "Flask backend with SQLite persistence"
+    ],
+    "tech": [
+      "Python",
+      "Flask",
+      "SQLite",
+      "JavaScript",
+      "Chart.js"
+    ],
+    "githubUrl": "https://github.com/GeraldFSE/CS50x-Final-Project",
+    "liveDemoUrl": "https://youtu.be/msmilRlVW2U",
+    "demoLabel": "Watch demo",
+    "isPrivateRepo": false
+  }
 ]
