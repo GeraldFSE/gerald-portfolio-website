@@ -72,8 +72,3 @@ A build with a base path must be served under that same path. For a root-domain 
 npx tsc --noEmit
 npm run build
 ```
-
-## Attribution
-
-Adapted from [RyHarJr/portofoliov2](https://github.com/RyHarJr/portofoliov2).
-The original MIT licence and copyright notice are preserved in `LICENSE`.
