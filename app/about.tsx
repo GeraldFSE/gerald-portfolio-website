@@ -111,7 +111,7 @@ export default function About() {
 
         <Fade>
           <div className="mt-24 md:mt-32 pb-6 border-text-secondary/10">
-            <ScrollVelocity texts={["Hello I'm Gerald", "Computer Science @ NUS"]} velocity={velocity} className="font-black tracking-tighter text-thirdary dark:text-button-hover opacity-50" />
+            <ScrollVelocity texts={["Hello I'm Gerald", "Computer Science @ NUS"]} velocity={velocity} className="about-marquee-text font-black tracking-tighter text-text-secondary" />
           </div>
         </Fade>
       </section>
