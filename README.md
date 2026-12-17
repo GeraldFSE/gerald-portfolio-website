@@ -1,56 +1,50 @@
-# RyHar Portfolio v2
+# Gerald Fong — Portfolio
 
-A modern, interactive, and responsive personal portfolio website built to showcase projects, skills, and experience.
+Personal portfolio built with Next.js, TypeScript, Tailwind CSS, and Motion.
 
-## 🌐 Live Demo
+## Run locally
 
-Check out the live website here: **[https://ryhar.my.id](https://ryhar.my.id)**
-
-## 🚀 Features
-
-- **Modern UI/UX**: Sleek design with premium aesthetics, carefully curated typography, and smooth micro-interactions.
-- **Interactive Animations**: Powered by Framer Motion for scroll reveals, hover effects, and fluid modal transitions.
-- **Project Showcase**: Detailed project cards with technology stack tags, features lists, and links to source code / live demos. (Includes support for private repositories).
-- **Responsive Design**: Fully optimized for mobile, tablet, and desktop viewing (includes a responsive infinite-scroll slider for mobile).
-
-## 🛠️ Tech Stack
-
-- **Framework**: [Next.js](https://nextjs.org/) (App Router)
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **Animations**: [Framer Motion](https://www.framer.com/motion/)
-
-## 💻 Getting Started
-
-First, clone the repository and install the dependencies:
-
-```bash
-# Clone the repository
-git clone https://github.com/RyHarJr/portofoliov2.git
-
-# Navigate to the project directory
-cd portofoliov2
-
-# Install dependencies
-npm install
-# or yarn install / pnpm install
-```
-
-Then, run the development server:
-
-```bash
+```sh
+npm ci
 npm run dev
-# or yarn dev / pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Saved edits update the preview automatically.
 
-## 📁 Project Structure
+## Content
 
-- `app/`: Next.js App Router pages and layouts.
-- `components/`: Reusable React components (animations, UI elements, etc.).
-- `public/`: Static assets such as images and icons.
+- `app/hero.tsx`, `app/about.tsx`: introduction and profile
+- `app/experience.tsx`: DSO and Zig by ComfortDelGro internships
+- `app/education.tsx`: NUS and Nanyang Junior College
+- `app/project.tsx`: selected projects and detail cards
+- `app/tech-stack.tsx`: technologies evidenced by the resume and projects
+- `app/contact.tsx`: email and social links
+- `public/Gerald_Resume.pdf`: downloadable resume
 
-## 📄 License
+Project descriptions use Gerald's supplied resume and the public READMEs for
+[Kelger](https://github.com/GeraldFSE/Kelger),
+[SpendSnap](https://github.com/GeraldFSE/SpendSnap),
+[TutorTrack](https://github.com/GeraldFSE/tp), and
+[Budget Tracker](https://github.com/GeraldFSE/CS50x-Final-Project).
+Kelger evaluation numbers come from the supplied resume; its current README describes a newer pilot study.
+TutorTrack is a team project based on SE-EDU AddressBook-Level3; the page does not claim sole authorship.
+Project screenshots are from the corresponding public repositories. Budget Tracker uses an illustrative cover, not a product screenshot.
+The hero portrait uses Gerald’s supplied circular crop, unchanged.
 
-This project is open-source and available under the [MIT License](LICENSE).
+## Deployment
+
+Set `NEXT_PUBLIC_BASE_URL` to the final deployment URL for robots and sitemap output.
+Contact links open the visitor's email client; no email or chatbot service is configured.
+The inherited chatbot endpoints are disabled.
+
+## Checks
+
+```sh
+npx tsc --noEmit
+npm run build
+```
+
+## Attribution
+
+Adapted from [RyHarJr/portofoliov2](https://github.com/RyHarJr/portofoliov2).
+The original MIT licence and copyright notice are preserved in `LICENSE`.
