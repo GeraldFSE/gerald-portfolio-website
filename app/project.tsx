@@ -5,7 +5,6 @@ import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "motion/react"
 import FadeDown from "@/components/animations/FadeDown"
 import FadeUp from "@/components/animations/FadeUp"
-import GlareHover from "@/components/GlareHover"
 
 export default function Project() {
   const [isOpen, setIsOpen] = useState<number | null>(null)
@@ -43,7 +42,7 @@ export default function Project() {
         <div className="hidden lg:grid max-w-7xl mx-auto grid-cols-2 gap-8 px-6 md:px-12">
           {projectList.map((project, index) => (
             <FadeUp key={`desktop-${index}`}>
-              <GlareHover className="group flex flex-col h-full bg-background border border-text-secondary/20 hover:border-text-primary/50 rounded-xl overflow-hidden transition-all duration-500 shadow-sm hover:shadow-2xl">
+              <div className="relative group flex flex-col h-full bg-background border border-text-secondary/20 hover:border-text-primary/50 rounded-xl overflow-hidden transition-all duration-500 shadow-sm hover:shadow-2xl">
                 <div className="relative overflow-hidden aspect-[16/10] bg-text-secondary/5 border-b border-text-secondary/10">
                   <Image src={assetPath(project.imagePath)} alt={project.title} fill className="object-contain p-3 transition-all duration-700 group-hover:scale-105" sizes="(max-width: 1024px) 85vw, 600px" />
 
@@ -81,7 +80,7 @@ export default function Project() {
                     </a>
                   </div>
                 </div>
-              </GlareHover>
+              </div>
             </FadeUp>
           ))}
         </div>
@@ -92,7 +91,7 @@ export default function Project() {
             <div className="flex gap-6 px-3">
               {projectList.map((project, index) => (
                 <div key={`mobile1-${index}`} className="w-[85vw] sm:w-[400px] flex-shrink-0">
-                  <GlareHover className="group flex flex-col h-full bg-background border border-text-secondary/20 hover:border-text-primary/50 rounded-xl overflow-hidden transition-all duration-500 shadow-sm hover:shadow-2xl">
+                  <div className="relative group flex flex-col h-full bg-background border border-text-secondary/20 hover:border-text-primary/50 rounded-xl overflow-hidden transition-all duration-500 shadow-sm hover:shadow-2xl">
                     <div className="relative overflow-hidden aspect-[16/10] bg-text-secondary/5 border-b border-text-secondary/10">
                       <Image src={assetPath(project.imagePath)} alt={project.title} fill className="object-contain p-3 transition-all duration-700 group-hover:scale-105" sizes="(max-width: 1024px) 85vw, 600px" />
 
@@ -130,7 +129,7 @@ export default function Project() {
                         </a>
                       </div>
                     </div>
-                  </GlareHover>
+                  </div>
                 </div>
               ))}
             </div>
@@ -138,7 +137,7 @@ export default function Project() {
             <div className="flex gap-6 px-3">
               {projectList.map((project, index) => (
                 <div key={`mobile2-${index}`} className="w-[85vw] sm:w-[400px] flex-shrink-0">
-                  <GlareHover className="group flex flex-col h-full bg-background border border-text-secondary/20 hover:border-text-primary/50 rounded-xl overflow-hidden transition-all duration-500 shadow-sm hover:shadow-2xl">
+                  <div className="relative group flex flex-col h-full bg-background border border-text-secondary/20 hover:border-text-primary/50 rounded-xl overflow-hidden transition-all duration-500 shadow-sm hover:shadow-2xl">
                     <div className="relative overflow-hidden aspect-[16/10] bg-text-secondary/5 border-b border-text-secondary/10">
                       <Image src={assetPath(project.imagePath)} alt={project.title} fill className="object-contain p-3 transition-all duration-700 group-hover:scale-105" sizes="(max-width: 1024px) 85vw, 600px" />
 
@@ -176,7 +175,7 @@ export default function Project() {
                         </a>
                       </div>
                     </div>
-                  </GlareHover>
+                  </div>
                 </div>
               ))}
             </div>
