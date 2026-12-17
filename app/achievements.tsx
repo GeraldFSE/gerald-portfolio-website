@@ -1,3 +1,4 @@
+import { assetPath } from "@/lib/site"
 import Image from "next/image"
 import FadeDown from "@/components/animations/FadeDown"
 import FadeUp from "@/components/animations/FadeUp"
@@ -96,7 +97,7 @@ export default function Achievements() {
                   <FadeUp delay={index * 0.05}>
                     <article className="flex flex-col sm:flex-row gap-5 p-5 md:p-6 rounded-2xl border border-text-secondary/15 hover:bg-thirdary/30 transition-colors">
                       <div className="w-24 h-20 shrink-0 rounded-lg overflow-hidden bg-white border border-text-secondary/10 flex items-center justify-center">
-                        <Image src={entry.image} alt={entry.certificate ? `${entry.title} certificate preview` : "Fish and code illustration"} width={96} height={80} className="w-full h-full object-contain" />
+                        <Image src={assetPath(entry.image)} alt={entry.certificate ? `${entry.title} certificate preview` : "Fish and code illustration"} width={96} height={80} className="w-full h-full object-contain" />
                       </div>
                       <div className="min-w-0 flex-1">
                         {entry.date && <p className="text-xs font-semibold uppercase tracking-widest text-text-secondary mb-2">{entry.date}</p>}
@@ -104,7 +105,7 @@ export default function Achievements() {
                         <p className="text-sm text-text-secondary mt-2">{entry.organisation}</p>
                         {entry.result && <p className="text-sm font-semibold text-text-primary mt-3">{entry.result}</p>}
                         {entry.certificate && (
-                          <a href={entry.certificate} target="_blank" rel="noopener noreferrer" aria-label={`View ${entry.title} certificate (opens in a new tab)`} className="inline-flex items-center gap-2 mt-4 text-sm font-semibold text-text-primary underline underline-offset-4 decoration-text-secondary/40 hover:decoration-text-primary transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 rounded-sm">
+                          <a href={assetPath(entry.certificate)} target="_blank" rel="noopener noreferrer" aria-label={`View ${entry.title} certificate (opens in a new tab)`} className="inline-flex items-center gap-2 mt-4 text-sm font-semibold text-text-primary underline underline-offset-4 decoration-text-secondary/40 hover:decoration-text-primary transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 rounded-sm">
                             View certificate <span aria-hidden="true">↗</span>
                           </a>
                         )}

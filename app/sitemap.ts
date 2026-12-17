@@ -1,11 +1,12 @@
 import { MetadataRoute } from "next"
+import { siteUrl } from "@/lib/site"
+
+export const dynamic = "force-static"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"
-
   return [
     {
-      url: `${baseUrl}`,
+      url: `${siteUrl}/`,
       lastModified: new Date(),
       changeFrequency: "yearly",
       priority: 1,

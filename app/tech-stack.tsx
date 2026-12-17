@@ -1,4 +1,5 @@
 "use client"
+import { assetPath } from "@/lib/site"
 import Image from "next/image"
 import FadeDown from "@/components/animations/FadeDown"
 import FadeUp from "@/components/animations/FadeUp"
@@ -28,7 +29,7 @@ export default function TechStack() {
                   <div className="group flex flex-col items-center justify-center p-6 bg-thirdary/20 hover:bg-thirdary/50 border border-text-secondary/10 hover:border-text-primary/50 rounded-2xl transition-all duration-300 hover:-translate-y-2 h-full">
                     <div className="w-12 h-12 mb-4 transition-colors flex items-center justify-center pointer-events-none">
                       <Image
-                        src={tech.svg}
+                        src={assetPath(tech.svg)}
                         alt={`${tech.name} icon`}
                         width={48}
                         height={48}

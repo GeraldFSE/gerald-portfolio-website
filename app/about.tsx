@@ -1,3 +1,4 @@
+import { assetPath } from "@/lib/site"
 import ScrollVelocity from "@/components/ScrollVelocity"
 import FadeDown from "@/components/animations/FadeDown"
 import Fade from "@/components/animations/Fade"
@@ -18,16 +19,16 @@ export default function About() {
         </FadeDown>
 
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 px-6 md:px-12">
-          
+
           <div className="lg:col-span-5 hidden lg:flex flex-col items-center lg:items-center justify-center relative">
             <div className="w-full max-w-[350px] lg:max-w-[450px] relative">
               <Fade>
                 <div className="relative z-10 p-2 bg-background border border-text-secondary/10 rounded-3xl shadow-2xl overflow-hidden aspect-[4/5] w-full group transition-all duration-500 hover:shadow-[0_20px_40px_-5px_rgb(0,0,0,0.15)] dark:hover:shadow-[0_20px_40px_-5px_rgba(255,255,255,0.05)] hover:-translate-y-1">
-                  <Image 
-                    src="/images/gerald-profile.png" 
-                    alt="Gerald Fong Shao En" 
-                    fill 
-                    className="object-contain p-3 transition-all duration-700 scale-100 group-hover:scale-105" 
+                  <Image
+                    src={assetPath("/images/gerald-profile.png")}
+                    alt="Gerald Fong Shao En"
+                    fill
+                    className="object-contain p-3 transition-all duration-700 scale-100 group-hover:scale-105"
                     sizes="(max-width: 1024px) 100vw, 500px"
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-background/80 to-transparent opacity-60 group-hover:opacity-20 transition-opacity duration-500 rounded-3xl"></div>
@@ -45,7 +46,7 @@ export default function About() {
                   <p className="text-base text-text-secondary leading-relaxed font-medium">I’m Gerald, and I learn best by building. So far, that’s meant creating apps, exploring machine learning, and joining hackathons. I’m still discovering where I want to specialise, and I enjoy getting to try different sides of computer science.</p>
                 </Fade>
               </div>
-              
+
               <div className="flex flex-col">
                 <Fade>
                   <h4 className="text-lg md:text-xl font-bold text-text-primary mb-4 flex items-center border-b border-text-secondary/20 pb-4">My Approach</h4>

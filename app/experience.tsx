@@ -1,4 +1,5 @@
 "use client"
+import { assetPath } from "@/lib/site"
 import Image from "next/image"
 import { motion } from "motion/react"
 import FadeDown from "@/components/animations/FadeDown"
@@ -81,7 +82,7 @@ export default function Experience() {
               <div className="md:col-span-3 flex flex-col">
                 <div className="flex items-center gap-4 mb-6">
                   <div className={`flex h-20 w-28 shrink-0 items-center justify-center rounded-xl border border-text-secondary/10 p-3 ${exp.logoBackground}`}>
-                    <Image src={exp.logo} alt={`${exp.company} logo`} width={112} height={80} className="h-full w-full object-contain" />
+                    <Image src={assetPath(exp.logo)} alt={`${exp.company} logo`} width={112} height={80} className="h-full w-full object-contain" />
                   </div>
                   <div className="min-w-0">
                     <h4 className="text-xl sm:text-2xl font-bold text-text-primary tracking-tight mb-1">{exp.role}</h4>
