@@ -141,8 +141,24 @@ export default function Header() {
 }
 
 const shortCut = [
-  { name: "Home", link: "home" },
-  { name: "About", link: "about" },
-  { name: "Experience", link: "experience" },
-  { name: "Projects", link: "projects" },
+  {
+    name: "Home",
+    link: "home",
+  },
+  {
+    name: "About",
+    link: "about",
+  },
+  {
+    name: "Experience",
+    link: "experience",
+  },
+  {
+    name: "Projects",
+    link: "projects",
+  },
+  {
+    name: "Contacts",
+    link: "contacts",
+  },
 ]
