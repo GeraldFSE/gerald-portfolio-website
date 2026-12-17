@@ -10,7 +10,7 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   title: "Gerald Fong | Computer Science & Software",
-  description: "NUS Computer Science student exploring software engineering, machine learning, and simulation. Internships at DSO and Zig by ComfortDelGro; projects including Kelger, SpendSnap, and TutorTrack.",
+  description: "NUS Computer Science student exploring software engineering, machine learning, and simulation. Internships at DSO and Zig by ComfortDelGro; projects including Kelger, SpendSnap, and Budget Tracker.",
   authors: [{ name: "Gerald Fong Shao En" }],
   icons: { icon: "/images/gerald-monogram.svg" },
   openGraph: { title: "Gerald Fong | Portfolio", description: "Software, simulations, and machine learning. Explore my experience and projects.", type: "website", locale: "en_SG" },

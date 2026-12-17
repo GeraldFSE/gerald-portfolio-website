@@ -213,10 +213,10 @@ export default function Project() {
 
                 {/* Modal Content */}
                 <div className="p-6 md:p-8 overflow-y-auto flex-grow custom-scrollbar">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-10 pb-8 border-b border-text-secondary/10">
+                  <div className="grid grid-cols-1 gap-8 mb-10 pb-8 border-b border-text-secondary/10">
                     <div>
                       <span className="text-xs font-bold tracking-widest text-text-secondary uppercase block mb-3">Project</span>
-                      <span className="text-sm font-bold bg-thirdary text-text-primary px-3 py-1.5 rounded-lg border border-text-secondary/10">{activeProject.createdAt}</span>
+                      <span className="inline-block max-w-full text-sm font-bold leading-relaxed bg-thirdary text-text-primary px-3 py-1.5 rounded-lg border border-text-secondary/10">{activeProject.createdAt}</span>
                     </div>
                     <div>
                       <span className="text-xs font-bold tracking-widest text-text-secondary uppercase block mb-3">Technologies</span>
@@ -274,14 +274,14 @@ const projectList = [
   {
     "index": 0,
     "title": "Kelger",
-    "imagePath": "/projects/kelger.png",
-    "shortDescription": "A collaborative system dynamics tool built with two teammates. I led the simulation engine, model validation, sensitivity analysis, and parameter estimation.",
+    "imagePath": "/projects/kelger.svg",
+    "shortDescription": "A collaborative web app for modelling complex systems, running simulations, and exploring how changes affect outcomes.",
     "createdAt": "Simulation & modelling \u00b7 Team project",
     "features": [
-      "Build and simulate stock-and-flow models together in real time",
-      "Simulation results matched against Vensim; unit and equation checks",
-      "Sensitivity analysis and parameter estimation",
-      "Evaluated with 36 students; average usability score 32 points above Vensim"
+      "Build stock-and-flow models and causal loop diagrams with real-time collaboration",
+      "Run simulations and compare results across scenarios",
+      "Check equations, units, and model connections for errors",
+      "Explore parameter sensitivity and fit models to observed data"
     ],
     "tech": [
       "Next.js",
@@ -298,13 +298,13 @@ const projectList = [
     "index": 1,
     "title": "SpendSnap",
     "imagePath": "/projects/spendsnap.png",
-    "shortDescription": "A mobile budgeting app built with a teammate. I created AI-assisted expense entry, real-time shared budgets, and configurable alerts that avoid repeated notifications.",
+    "shortDescription": "A mobile app for tracking personal and shared expenses, with AI-assisted entry, spending summaries, and budget alerts.",
     "createdAt": "iOS & Android \u00b7 Team project",
     "features": [
-      "AI Quick Log turns a purchase description into an editable expense",
-      "Personal spending views alongside shared household and trip budgets",
-      "Real-time updates with Firebase",
-      "Configurable monthly warning and over-limit alerts"
+      "Turn a natural-language description into an expense to review and save",
+      "Track personal spending and share selected expenses with groups in real time",
+      "Review expense history and daily, weekly, or monthly spending summaries",
+      "Set monthly budgets with custom warning and over-limit alerts"
     ],
     "tech": [
       "React Native",
@@ -320,37 +320,15 @@ const projectList = [
   },
   {
     "index": 2,
-    "title": "TutorTrack",
-    "imagePath": "/projects/tutortrack.png",
-    "shortDescription": "A team-built desktop app for private tutors, combining quick commands with a visual student roster, parent contacts, and lesson follow-up notes.",
-    "createdAt": "Desktop application \u00b7 Team project",
-    "features": [
-      "CLI-first workflows paired with a JavaFX interface",
-      "Student profiles, parent contacts, and lesson context in one place",
-      "Session notes for follow-up between lessons",
-      "Built on SE-EDU AddressBook-Level3"
-    ],
-    "tech": [
-      "Java",
-      "JavaFX",
-      "JUnit"
-    ],
-    "githubUrl": "https://github.com/GeraldFSE/tp",
-    "liveDemoUrl": "https://github.com/GeraldFSE/tp/blob/master/docs/UserGuide.md",
-    "demoLabel": "User guide",
-    "isPrivateRepo": false
-  },
-  {
-    "index": 3,
     "title": "Budget Tracker",
-    "imagePath": "/projects/budget-tracker.svg",
-    "shortDescription": "My CS50x final project: a Flask web app for tracking monthly budgets, editing expenses, and understanding spending through interactive charts.",
+    "imagePath": "/projects/budget-tracker.png",
+    "shortDescription": "A web app for setting monthly budgets, recording expenses, and visualising spending trends and category breakdowns.",
     "createdAt": "Web application \u00b7 CS50x final project",
     "features": [
-      "Account registration and login with hashed passwords",
-      "Monthly budgets and editable expense records",
-      "Spending trends with bar and category pie charts",
-      "Flask backend with SQLite persistence"
+      "Create an account to keep budgets and expense records separate",
+      "Set monthly budgets and track the remaining balance",
+      "Add, edit, or delete expenses with automatic balance updates",
+      "Explore monthly spending trends and category breakdowns with interactive charts"
     ],
     "tech": [
       "Python",
