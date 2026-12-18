@@ -43,7 +43,7 @@ The site exports static files to `out/` using `npm run build`. There is no runti
 
 The workflow installs dependencies, runs lint, builds the static export, and deploys `out/`. Later pushes to `main` deploy automatically.
 
-Expected address: https://geraldfse.github.io/gerald-portfolio-website/
+Website address: https://geraldfse.github.io/
 
 The workflow reads `base_path` and `base_url` from GitHub Pages, so repository subpaths and custom domains use the correct asset, certificate, canonical, robots, and sitemap URLs. Local development keeps the root path.
 
@@ -56,11 +56,10 @@ npm start
 
 Open http://localhost:3000. Static previews reflect the last build; use `npm run dev` for live updates.
 
-For a manual build targeting the current project-site URL:
+For a manual build targeting your GitHub user-site URL:
 
 ```sh
-NEXT_PUBLIC_BASE_PATH=/gerald-portfolio-website \
-NEXT_PUBLIC_BASE_URL=https://geraldfse.github.io/gerald-portfolio-website \
+NEXT_PUBLIC_BASE_URL=https://geraldfse.github.io \
 npm run build
 ```
 
