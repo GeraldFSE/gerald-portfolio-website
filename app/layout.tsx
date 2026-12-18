@@ -12,10 +12,10 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   metadataBase: new URL(`${siteUrl}/`),
   alternates: { canonical: `${siteUrl}/` },
-  title: "Gerald Fong | Computer Science & Software",
+  title: "Gerald's Portfolio",
   description: "NUS Computer Science student exploring software engineering, machine learning, and simulation. Internships at DSO and Zig by ComfortDelGro; projects including Kelger, SpendSnap, and Budget Tracker.",
   authors: [{ name: "Gerald Fong Shao En" }],
-  icons: { icon: assetPath("/images/gerald-monogram.svg") },
+  icons: { icon: { url: assetPath("/images/gerald-profile.png"), type: "image/png" } },
   openGraph: { title: "Gerald Fong | Portfolio", description: "Software, simulations, and machine learning. Explore my experience and projects.", type: "website", locale: "en_SG" },
 }
 
